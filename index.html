@@ -1013,9 +1013,12 @@ addEventListener('keydown',e=>{if(!dk.classList.contains('on'))return;if(e.key==
     } catch(e){}
   }
 
+  const MSGS=['HIRE SUJAL!','WEB SLINGER!','NICE CATCH!','SPIDEY WIN!','GREAT AIM!','ZERO BUGS!','LET\'S BUILD!','TEAM UP?'];
+  let lastMsg=-1;
   function debug(){
     halt();
-    const MSG='HIRE SUJAL!',TL=40,N=[...MSG].filter(c=>c!==' ').length;
+    let mi=Math.floor(Math.random()*MSGS.length);if(mi===lastMsg)mi=(mi+1)%MSGS.length;lastMsg=mi;
+    const MSG=MSGS[mi],TL=40,N=[...MSG].filter(c=>c!==' ').length;
     let best=0;try{best=+localStorage.getItem('dbgbest')||0}catch(e){}
     const ov=document.createElement('div');ov.id='dbg';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Spider invasion game');
     ov.innerHTML='<div class="dbg-noise"></div><div class="dbg-top"><span id="dbgn">SPIDERS '+N+'</span><span id="dbgt">0:'+TL+'</span><button type="button" class="gbtn" id="dbgq">QUIT</button></div>'+
@@ -1070,7 +1073,7 @@ addEventListener('keydown',e=>{if(!dk.classList.contains('on'))return;if(e.key==
       setTimeout(()=>{cancelAnimationFrame(raf);
         if(win){let nb='';if(!best||secs<best){best=secs;nb=' New best!';try{localStorage.setItem('dbgbest',secs.toFixed(1))}catch(e){}}
           [0,.1,.2,.32].forEach((t,i)=>snd(660*Math.pow(1.26,i),t,.14,'square',.05));
-          card('<h3>&#10003; PRODUCTION SAFE &middot; 0 SPIDERS</h3><div class="big">HIRE SUJAL!</div><p>You caught all '+N+' spiders in '+secs.toFixed(1)+'s.'+nb+(nb?'':' Best: '+(+best).toFixed(1)+'s.')+'</p><p>I bring the same eye for detail and agility to real work. Want to talk?</p>',[['talk','LET\'S TALK'],['again','PLAY AGAIN'],['more','MORE GAMES'],['quit','CLOSE']]);
+          card('<h3>&#10003; PRODUCTION SAFE &middot; 0 SPIDERS</h3><div class="big">'+MSG+'</div><p>You caught all '+N+' spiders in '+secs.toFixed(1)+'s.'+nb+(nb?'':' Best: '+(+best).toFixed(1)+'s.')+'</p><p>I bring the same eye for detail and agility to real work. Want to talk?</p>',[['talk','LET\'S TALK'],['again','PLAY AGAIN'],['more','MORE GAMES'],['quit','CLOSE']]);
         }else{snd(300,0,.3,'sawtooth',.05,80);bugs.forEach(b=>{if(!b.dead)b.el.classList.add('esc')});
           card('<h3>&#9201; TIME\'S UP</h3><p>'+left+' spider'+(left>1?'s':'')+' swung away.</p><p>Catch all '+N+' to reveal the secret message.</p>',[['again','TRY AGAIN'],['more','MORE GAMES'],['quit','CLOSE']]);}
       },win?500:0)}
