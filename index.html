@@ -387,7 +387,12 @@ html[data-theme="dark"] #thm{background:#2b3346;color:#f2e8d0;border-color:#f2a3
 html:not(.games-on) .cs.pose-skills::after{display:none!important}
 html:not(.games-on) .cs.pose-skills{cursor:default!important}
 /* play with me */
-#gm{white-space:nowrap}
+#vol-wrap{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:3px solid var(--ink);padding:4px 8px;box-shadow:0 4px 0 var(--accent)}
+#vol-wrap label{font-family:var(--px);font-size:8px;color:var(--ink);cursor:pointer;user-select:none}
+#vol{width:64px;height:12px;-webkit-appearance:none;appearance:none;background:var(--ink);outline:none;cursor:pointer}
+#vol::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:10px;height:14px;background:var(--brass);border:2px solid var(--paper);cursor:pointer}
+#vol::-moz-range-thumb{width:10px;height:14px;background:var(--brass);border:2px solid var(--paper);cursor:pointer}
+@media(max-width:700px){#vol-wrap{display:none}}
 .gbox.wide{width:min(600px,100%)}
 .gopt{display:flex!important;gap:14px;align-items:center}
 .gopt .gi{flex:0 0 48px;height:48px;display:grid;place-items:center;background:#efe3c4;border:2px solid var(--ink);padding:4px}
@@ -458,7 +463,7 @@ body.dbg-on #hud{transform:translateY(-110%)}
   <div id="hint">HOVER OVER THE LOCK AND CLICK TO ENTER</div>
 </div>
 
-<div id="hud"><div>SUJAL VARSHNEY</div><nav><a href="#hero">ABOUT</a><a href="#education">EDUCATION</a><a href="#experience">EXPERIENCE</a><a href="#skills">SKILLS</a><a href="#certificates">CERTIFICATES</a><a href="#projects">PROJECTS</a><a href="#contact">CONTACT</a></nav><div class="hb"><button id="gm" type="button" aria-label="Play a game with Sujal">PLAY WITH ME</button><button id="thm" type="button" aria-label="Switch between day and night look"></button><button id="mus" type="button" aria-label="Toggle background music" aria-pressed="true">MUSIC: ON</button><button id="snd" aria-label="Replay welcome greeting">REPLAY GREETING</button></div><button class="spd" id="spd" type="button" aria-label="A friendly neighborhood spider"><span class="th"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tl" d="M5 4l2 2M19 4l-2 2M12 0.8v2.4" stroke="#f2e8d0" stroke-width="1.4" stroke-linecap="round" fill="none"/><g stroke="#1b1310" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 12L5 8L3 10M9 14L3.5 14.5L2.5 17M9.5 16L5.5 19.5M14.5 12L19 8L21 10M15 14L20.5 14.5L21.5 17M14.5 16L18.5 19.5"/></g><circle cx="12" cy="15" r="4.2" fill="#1b1310"/><circle cx="12" cy="9.8" r="2.7" fill="#1b1310"/><circle cx="11" cy="9.3" r=".7" fill="#fff"/><circle cx="13" cy="9.3" r=".7" fill="#fff"/><circle cx="12" cy="15.4" r="1.3" fill="#c0392b"/></svg></button></div>
+<div id="hud"><div>SUJAL VARSHNEY</div><nav><a href="#hero">ABOUT</a><a href="#education">EDUCATION</a><a href="#experience">EXPERIENCE</a><a href="#skills">SKILLS</a><a href="#certificates">CERTIFICATES</a><a href="#projects">PROJECTS</a><a href="#contact">CONTACT</a></nav><div class="hb"><button id="gm" type="button" aria-label="Play a game with Sujal">PLAY WITH ME</button><button id="thm" type="button" aria-label="Switch between day and night look"></button><button id="mus" type="button" aria-label="Toggle background music" aria-pressed="true">MUSIC: ON</button><div id="vol-wrap" title="Adjust music & sound volume"><label for="vol">&#128266;</label><input id="vol" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Audio Volume"></div><button id="snd" aria-label="Replay welcome greeting">REPLAY GREETING</button></div><button class="spd" id="spd" type="button" aria-label="A friendly neighborhood spider"><span class="th"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tl" d="M5 4l2 2M19 4l-2 2M12 0.8v2.4" stroke="#f2e8d0" stroke-width="1.4" stroke-linecap="round" fill="none"/><g stroke="#1b1310" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 12L5 8L3 10M9 14L3.5 14.5L2.5 17M9.5 16L5.5 19.5M14.5 12L19 8L21 10M15 14L20.5 14.5L21.5 17M14.5 16L18.5 19.5"/></g><circle cx="12" cy="15" r="4.2" fill="#1b1310"/><circle cx="12" cy="9.8" r="2.7" fill="#1b1310"/><circle cx="11" cy="9.3" r=".7" fill="#fff"/><circle cx="13" cy="9.3" r=".7" fill="#fff"/><circle cx="12" cy="15.4" r="1.3" fill="#c0392b"/></svg></button></div>
 
 <div id="soc" aria-label="Contact links">
 <button class="so" id="mailb" type="button" aria-haspopup="true" aria-label="Email Sujal" title="sujalvarshney313@gmail.com"><i data-i="m"></i><em>sujalvarshney313@gmail.com</em></button>
@@ -919,11 +924,47 @@ addEventListener('keydown',e=>{if(!dk.classList.contains('on'))return;if(e.key==
   const pxs=(rows,pal)=>{const h=rows.length,w=rows[0].length;let r='';rows.forEach((row,y)=>{for(let x=0;x<w;x++){const c=pal[row[x]];if(c)r+=`<rect x="${x}" y="${y}" width="1.05" height="1.05" fill="${c}"/>`}});return `<svg viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`};
 
   // ---------- pixel sprites ----------
-  const BUGA=["..k.....k..","...k...k...","...kkkkk...","..kwkkkwk..","k..kkkkk..k",".kkcckcckk.","..kcckcck..","kkkcckcckkk","..kcckcck..",".kkcckcckk.","k..kckck..k"];
-  const BUGB=["...k...k...","...k...k...","...kkkkk...","..kwkkkwk..",".k.kkkkk.k.","k.kcckcck.k","..kcckcck..",".kkcckcckk.","..kcckcck..","k.kcckcck.k",".k.kckck.k."];
-  const SPLAT=["....c......",".c..cc..c..","..ccccc....",".cccccccc..","ccccccccc.c","..ccccccc..",".cccccccc..","c..ccccc...","...cc.cc.c.",".c.....c...","......c...."];
-  const BUGC=['#c0392b','#2e8b57','#8e44ad','#d35400','#1f6fb2'];
-  const bugSvg=(rows,c)=>pxs(rows,{k:'#1a100b',w:'#ffffff',c});
+  const SPIDERA=[
+    "k...k...k...k",
+    ".k...k.k...k.",
+    "..k..kkk..k..",
+    "...kkkkkkk...",
+    "..k.wkkkw.k..",
+    "k.kkkkkkkkk.k",
+    ".k.kkkkkkk.k.",
+    "...k.kck.k...",
+    "..k..kck..k..",
+    ".k...k.k...k.",
+    "k...........k"
+  ];
+  const SPIDERB=[
+    ".k...k.k...k.",
+    "k...k...k...k",
+    "..k..kkk..k..",
+    "...kkkkkkk...",
+    "..k.wkkkw.k..",
+    ".k.kkkkkkk.k.",
+    "k.kkkkkkkkk.k",
+    "..k..kck..k..",
+    "...k.kck.k...",
+    "k...k...k...k",
+    ".k.........k."
+  ];
+  const SPLAT=[
+    "....c.c....",
+    ".c..ccc..c.",
+    "..ccccccc..",
+    ".ccccccccc.",
+    "ccccccccccc",
+    "..ccccccc..",
+    ".ccccccccc.",
+    "c..ccccc..c",
+    "...cc.cc...",
+    ".c..c.c..c.",
+    "....c.c...."
+  ];
+  const BUGC=['#e74c3c','#c0392b','#9b59b6','#e67e22','#2980b9','#27ae60'];
+  const bugSvg=(rows,c)=>pxs(rows,{k:'#120a06',w:'#ffffff',c});
   const M={
     p:["..........","..........","....##....","...####...","...####...","....##....","...####...","....##....","...####...","..######..",".########."],
     n:["...##.....","..#####...",".#######..",".##.#####.",".....####.","....####..","...#####..","...####...","..######..",".########.",".########."],
@@ -942,36 +983,60 @@ addEventListener('keydown',e=>{if(!dk.classList.contains('on'))return;if(e.key==
   function picker(){
     halt();box.classList.remove('wide');gt.textContent='PLAY WITH ME';
     gb.innerHTML='<p class="gp">Pick a game. Each one takes about a minute.</p>'+
-      '<button type="button" class="gopt" data-g="bug"><span class="gi">'+bugSvg(BUGA,'#c0392b')+'</span><span>DEBUG THE SITE<small>Bugs are crawling all over my portfolio. Squash every one before the timer runs out to unlock a secret message.</small></span></button>'+
+      '<button type="button" class="gopt" data-g="bug"><span class="gi">'+bugSvg(SPIDERA,'#c0392b')+'</span><span>SPIDER INVASION<small>A swarm of pixel spiders got into my portfolio! Squash every one before the timer runs out while listening to Spider-Man BGM.</small></span></button>'+
       '<button type="button" class="gopt" data-g="chess"><span class="gi">'+pieceSvg('n')+'</span><span>CHESS VS SUJAL<small>You play white, I play black, and the computer plays as me. Beat me if you can.</small></span></button>';
     gb.querySelector('[data-g=bug]').onclick=()=>{close();debug()};
     gb.querySelector('[data-g=chess]').onclick=chess;
   }
 
-  // ---------- Debug the site ----------
+  // ---------- Spider Invasion (Debug Game) ----------
+  let spiderAudio = null;
+  function playSpiderBgm(){
+    try {
+      if(!spiderAudio){
+        spiderAudio = new Audio('assets/spiderman.mp3');
+        spiderAudio.loop = true;
+      }
+      window._spiderAudio = spiderAudio;
+      spiderAudio.volume = Math.min(1, Math.max(0, (window._masterVol !== undefined ? window._masterVol : 0.7)));
+      music.duck(0);
+      spiderAudio.play().catch(()=>{});
+    } catch(e){}
+  }
+  function stopSpiderBgm(){
+    try {
+      if(spiderAudio){
+        spiderAudio.pause();
+        spiderAudio.currentTime = 0;
+      }
+      music.duck(1);
+    } catch(e){}
+  }
+
   function debug(){
     halt();
     const MSG='HIRE SUJAL!',TL=40,N=[...MSG].filter(c=>c!==' ').length;
     let best=0;try{best=+localStorage.getItem('dbgbest')||0}catch(e){}
-    const ov=document.createElement('div');ov.id='dbg';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Debug the site game');
-    ov.innerHTML='<div class="dbg-noise"></div><div class="dbg-top"><span id="dbgn">BUGS '+N+'</span><span id="dbgt">0:'+TL+'</span><button type="button" class="gbtn" id="dbgq">QUIT</button></div>'+
+    const ov=document.createElement('div');ov.id='dbg';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Spider invasion game');
+    ov.innerHTML='<div class="dbg-noise"></div><div class="dbg-top"><span id="dbgn">SPIDERS '+N+'</span><span id="dbgt">0:'+TL+'</span><button type="button" class="gbtn" id="dbgq">QUIT</button></div>'+
       '<div class="dbg-msg" id="dbgm">'+[...MSG].map(c=>c===' '?'<i class="sp"></i>':'<b data-c="'+c+'">?</b>').join('')+'</div>';
     document.body.appendChild(ov);document.body.classList.add('dbg-on');
     const noiseEl=ov.querySelector('.dbg-noise'),nEl=ov.querySelector('#dbgn'),tEl=ov.querySelector('#dbgt'),slots=[...ov.querySelectorAll('#dbgm b')];
     let bugs=[],raf=0,tick=0,running=false,t0=0,left=N,found=0,lastT=0;
     const esc=e=>{if(e.key==='Escape')halt()};addEventListener('keydown',esc);
     ov.querySelector('#dbgq').onclick=e=>{e.stopPropagation();halt()};
-    stop=()=>{cancelAnimationFrame(raf);clearInterval(tick);removeEventListener('keydown',esc);ov.remove();document.body.classList.remove('dbg-on')};
+    stop=()=>{cancelAnimationFrame(raf);clearInterval(tick);stopSpiderBgm();removeEventListener('keydown',esc);ov.remove();document.body.classList.remove('dbg-on')};
     const card=(html,btns)=>{const c=document.createElement('div');c.className='dbg-card';c.innerHTML=html+'<div class="rb">'+btns.map(b=>'<button type="button" class="gbtn" data-a="'+b[0]+'">'+b[1]+'</button>').join('')+'</div>';
       c.addEventListener('pointerdown',e=>e.stopPropagation());
       c.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='go'){c.remove();start()}else if(a==='again'){halt();debug()}else if(a==='talk'){halt();toContact()}else if(a==='more'){halt();open();picker()}else halt()});
       ov.appendChild(c);return c};
-    card('<h3>&#9888; BUGS IN PRODUCTION</h3><p>A swarm of bugs got into my portfolio.</p><p>Tap or click each one to squash it. You have '+TL+' seconds.</p><p>Every squash reveals a letter of a secret message.</p>',[['go','START DEBUGGING'],['quit','NOT NOW']]);
+    card('<h3>&#9888; SPIDER INVASION</h3><p>A swarm of friendly neighborhood spiders entered my portfolio!</p><p>Tap or click each spider to catch it. You have '+TL+' seconds.</p><p>Every spider caught reveals a letter of a secret message.</p>',[['go','START CATCHING'],['quit','NOT NOW']]);
     function start(){
+      playSpiderBgm();
       const W=innerWidth,H=innerHeight,S=Math.round(Math.max(44,Math.min(60,W*.07))),top=70,bot=H-90;ov.style.setProperty('--bs',S+'px');
       for(let i=0;i<N;i++){
         const el=document.createElement('div');el.className='bug';const col=BUGC[i%BUGC.length];
-        el.innerHTML='<span class="fa">'+bugSvg(BUGA,col)+'</span><span class="fb">'+bugSvg(BUGB,col)+'</span>';
+        el.innerHTML='<span class="fa">'+bugSvg(SPIDERA,col)+'</span><span class="fb">'+bugSvg(SPIDERB,col)+'</span>';
         const side=i%4,b={el,col,dead:false,born:i*0.28,v:(W<600?70:95)+Math.random()*55,
           x:side===0?-S:side===1?W:Math.random()*(W-S),y:side===2?top-S:side===3?bot:top+Math.random()*(bot-top-S),a:0};
         b.a=Math.atan2((top+bot)/2-b.y,W/2-b.x)+(Math.random()-.5);
@@ -999,15 +1064,15 @@ addEventListener('keydown',e=>{if(!dk.classList.contains('on'))return;if(e.key==
       const s=slots[found++];s.textContent=s.dataset.c;s.classList.add('on');
       const p=document.createElement('div');p.className='dbg-pop';p.textContent=s.dataset.c;p.style.left=(b.x+10)+'px';p.style.top=(b.y-6)+'px';ov.appendChild(p);setTimeout(()=>p.remove(),800);
       setTimeout(()=>b.el.remove(),1200);
-      nEl.textContent='BUGS '+left;noiseEl.style.opacity=(left/N).toFixed(2);
+      nEl.textContent='SPIDERS '+left;noiseEl.style.opacity=(left/N).toFixed(2);
       if(!left)end(true)}
-    function end(win){if(!running)return;running=false;clearInterval(tick);const secs=(performance.now()-t0)/1000;
+    function end(win){if(!running)return;running=false;clearInterval(tick);stopSpiderBgm();const secs=(performance.now()-t0)/1000;
       setTimeout(()=>{cancelAnimationFrame(raf);
         if(win){let nb='';if(!best||secs<best){best=secs;nb=' New best!';try{localStorage.setItem('dbgbest',secs.toFixed(1))}catch(e){}}
           [0,.1,.2,.32].forEach((t,i)=>snd(660*Math.pow(1.26,i),t,.14,'square',.05));
-          card('<h3>&#10003; BUILD PASSING &middot; 0 BUGS</h3><div class="big">HIRE SUJAL!</div><p>You squashed all '+N+' bugs in '+secs.toFixed(1)+'s.'+nb+(nb?'':' Best: '+(+best).toFixed(1)+'s.')+'</p><p>I bring the same eye for detail to real work. Want to talk?</p>',[['talk','LET\'S TALK'],['again','PLAY AGAIN'],['more','MORE GAMES'],['quit','CLOSE']]);
+          card('<h3>&#10003; PRODUCTION SAFE &middot; 0 SPIDERS</h3><div class="big">HIRE SUJAL!</div><p>You caught all '+N+' spiders in '+secs.toFixed(1)+'s.'+nb+(nb?'':' Best: '+(+best).toFixed(1)+'s.')+'</p><p>I bring the same eye for detail and agility to real work. Want to talk?</p>',[['talk','LET\'S TALK'],['again','PLAY AGAIN'],['more','MORE GAMES'],['quit','CLOSE']]);
         }else{snd(300,0,.3,'sawtooth',.05,80);bugs.forEach(b=>{if(!b.dead)b.el.classList.add('esc')});
-          card('<h3>&#9201; TIME\'S UP</h3><p>'+left+' bug'+(left>1?'s':'')+' slipped into production.</p><p>Squash all '+N+' to see the secret message.</p>',[['again','TRY AGAIN'],['more','MORE GAMES'],['quit','CLOSE']]);}
+          card('<h3>&#9201; TIME\'S UP</h3><p>'+left+' spider'+(left>1?'s':'')+' swung away.</p><p>Catch all '+N+' to reveal the secret message.</p>',[['again','TRY AGAIN'],['more','MORE GAMES'],['quit','CLOSE']]);}
       },win?500:0)}
   }
 
@@ -1153,7 +1218,7 @@ const music=(function(){
     cv.buffer=ir;
     bus.connect(lp);lp.connect(dry);dry.connect(master);lp.connect(cv);cv.connect(wet);wet.connect(master);master.connect(a.destination);
   }
-  function setM(){if(master)master.gain.setTargetAtTime(muted?0:.5*duck,a.currentTime,.5)}
+  function setM(){if(master){const v=window._masterVol!==undefined?window._masterVol:0.7;master.gain.setTargetAtTime(muted?0:.5*duck*v,a.currentTime,.5)}}
   function partials(f,t,v,len,list,type){list.forEach(([k,g,d,ty])=>{const o=a.createOscillator(),e=a.createGain();o.type=ty||type;o.frequency.value=f*k;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v*g,t+.005);e.gain.exponentialRampToValueAtTime(.0006,t+len*d);o.connect(e);e.connect(bus);o.start(t);o.stop(t+len*d+.05)})}
   const piano=(m,t,v,len)=>partials(mf(m),t,v,len,[[1,1,1],[2,.36,.55],[3,.13,.35],[4,.05,.22]],'sine');
   const bell=(m,t,v)=>partials(mf(m),t,v,1.1,[[1,1,.9,'triangle'],[2.76,.3,.5],[5.4,.1,.25]],'sine');
@@ -1177,12 +1242,18 @@ const music=(function(){
     start(){try{if(!a)init();if(a.state==='suspended')a.resume();on=true;duck=.4;if(!muted)run();setM();setTimeout(()=>{duck=1;setM()},15000)}catch(e){}},
     duck(v){duck=v;setM()},
     toggle(){muted=!muted;try{localStorage.setItem('mt',muted?'1':'0')}catch(e){}if(on){muted?halt():run();setM()}return !muted},
-    isOn(){return !muted}
+    isOn(){return !muted},
+    refreshVol(){setM()}
   };
 })();
 const musBtn=document.getElementById('mus');
 const musLab=()=>{musBtn.textContent=music.isOn()?'MUSIC: ON':'MUSIC: OFF';musBtn.setAttribute('aria-pressed',String(music.isOn()))};
 musLab();musBtn.addEventListener('click',()=>{music.toggle();musLab()});
+// volume slider wiring
+(function(){try{window._masterVol=+(localStorage.getItem('vol'))||0.7}catch(e){window._masterVol=0.7}
+const v=document.getElementById('vol');if(!v)return;v.value=window._masterVol;
+v.addEventListener('input',function(){window._masterVol=+this.value;try{localStorage.setItem('vol',window._masterVol)}catch(e){}
+music.refreshVol();if(window._spiderAudio)window._spiderAudio.volume=window._masterVol})})();
 const spd=document.getElementById('spd');
 spd.addEventListener('click',()=>{try{noise(0,.14,.4,5200,900);tone(1100,0,.09,'square',.06,260)}catch(e){}spd.classList.remove('sw2');void spd.offsetWidth;spd.classList.add('sw2')});
 spd.addEventListener('animationend',e=>{if(e.animationName==='bigsw')spd.classList.remove('sw2')});
